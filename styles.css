@@ -2044,3 +2044,15 @@ html[dir="rtl"] .chat-msg.user {
     display: none;
   }
 }
+
+/* Mobile: icon-only AI button so it does not cover content */
+@media (max-width: 640px) {
+  .chat-fab { width: 52px; height: 52px; min-width: 0; padding: 0; gap: 0; justify-content: center; border-radius: 50%; }
+  #chat-fab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Touch: stop tap-to-search on text, add press feedback */
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+input, textarea, a[href^="mailto:"], a[href^="tel:"], .chat-messages { -webkit-user-select: text; user-select: text; }
+button:active, a.btn:active, .project-card:active { scale: 0.97; }
+button, a.btn, .project-card { touch-action: manipulation; }
