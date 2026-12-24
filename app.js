@@ -486,7 +486,7 @@ function initContactInteractions() {
             `Message: ${msg}`,
           ];
 
-    const url = `https://wa.me/201092330254?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = `https://wa.me/201550108081?text=${encodeURIComponent(lines.join("\n"))}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
 }

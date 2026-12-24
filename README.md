@@ -20,5 +20,6 @@ Personal portfolio website for **Eng. Ibrahim Mansour**, Front-End Engineer and 
 
 ## Live Contact
 - **Company:** [Vera Tech](https://vera-tech-web.com/)
-- **Email:** veratech.eg@gmail.com
-- **Phone:** +20 102 561 2869
+- **Email:** ibrahim.h.mansour789@gmail.com
+- **Phone / WhatsApp:** +20 155 010 8081
+- **Instagram:** [eng.ibrahim_mansour1](https://www.instagram.com/eng.ibrahim_mansour1?hvrq=NDFkemQ3Y3o2OWhn)
