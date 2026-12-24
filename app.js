@@ -1,4 +1,5 @@
 import { CATEGORIES, PROJECTS } from "./projects.js";
+import { initChatbot } from "./chatbot.js";
 
 const COPY = {
   en: {
@@ -8,23 +9,30 @@ const COPY = {
     "nav.veratech": "Vera Tech",
     "nav.contact": "Contact",
     "nav.cta": "Start a Project",
-    "hero.role": "Front-End Engineer & Founder of Vera Tech",
+    "hero.role": "Front-End Engineer · Interactive 3D & AI-Driven Web",
     "hero.name": "Eng. Ibrahim Mansour",
-    "hero.headline": "Crafting fast, interactive web experiences built to convert.",
+    "hero.headline": "Engineering fast, intelligent web interfaces with refined 3D depth.",
     "hero.description":
-      "I design and engineer clean, modern front-end interfaces — combining performance, responsive precision, and tasteful 3D depth for businesses and digital products across Egypt and worldwide.",
+      "Founder of Vera Tech. I craft clean, high-converting front-end systems — uniting React & modern JavaScript, tactile WebGL visuals, and technical SEO built to perform for businesses worldwide.",
     "hero.ctaPrimary": "Explore Projects",
-    "hero.ctaSecondary": "Visit Vera Tech",
     "hero.metric1": "Shipped Websites",
     "hero.metric2": "Founder & Lead Dev",
     "hero.metric3Val": "Mansoura, EG",
     "hero.metric3": "Available Worldwide",
     "hero.cardMeta": "Front-End · 3D UI · Vera Tech",
-    "hero.sceneHint": "Move cursor to interact with the 3D scene",
+    "hero.askChip": "Ask AI",
+    "hero.sceneHint": "Move cursor to interact with the 3D AI core",
+    "ai.openBtn": "Ask Ibrahim AI",
+    "aiStrip.title": "Meet Ibrahim AI",
+    "aiStrip.desc":
+      "Get instant answers about my skills, shipped websites, SEO approach, or how to start your project.",
+    "aiStrip.p1": "What can he build?",
+    "aiStrip.p2": "E-Commerce work",
+    "aiStrip.p3": "Pricing & timeline",
     "projects.eyebrow": "Selected Work · Vera Tech",
     "projects.title": "Websites & Platforms",
     "projects.lead":
-      "A complete showcase of client websites, stores, booking platforms, and web applications delivered through Vera Tech.",
+      "A curated showcase of 13 live client websites, stores, booking platforms, and web applications delivered through Vera Tech.",
     "projects.details": "Details",
     "projects.visit": "Live Site",
     "veratech.eyebrow": "My Company",
@@ -37,12 +45,12 @@ const COPY = {
     "cap.1.title": "Front-End Engineering",
     "cap.1.desc":
       "Clean, semantic, responsive interfaces built with modern JavaScript, React, Next.js, and maintainable CSS architecture.",
-    "cap.2.title": "Interactive 3D & Motion",
+    "cap.2.title": "Interactive 3D & AI UX",
     "cap.2.desc":
-      "Smooth WebGL scenes with Three.js, tactile 3D card depth, and restrained micro-interactions that keep frame rates high.",
-    "cap.3.title": "Speed, UX & SEO",
+      "Smooth WebGL scenes with Three.js, tactile 3D depth, and embedded intelligent assistant experiences that stay fast.",
+    "cap.3.title": "Technical SEO & Speed",
     "cap.3.desc":
-      "Optimized assets, clear information hierarchy, and technical SEO foundations focused on faster load times and higher conversions.",
+      "Structured JSON-LD schema, XML sitemaps, optimized WebP assets, and Core Web Vitals tuning engineered for search visibility.",
     "cap.4.title": "Full Delivery via Vera Tech",
     "cap.4.desc":
       "End-to-end launch covering web and mobile apps, online stores, VPS hosting, official business emails, and growth campaigns.",
@@ -59,7 +67,7 @@ const COPY = {
     "form.title": "Send a quick message",
     "form.note": "Opens WhatsApp with your project details pre-filled.",
     "form.nameLabel": "Your Name",
-    "form.namePlaceholder": "e.g. Ahmed Hassan",
+    "form.namePlaceholder": "e.g. Omar Ali",
     "form.typeLabel": "Project Type",
     "form.optCompany": "Company Website",
     "form.opt3d": "Interactive 3D / Portfolio",
@@ -75,7 +83,7 @@ const COPY = {
     "modal.close": "Close",
     "footer.copy": "© 2026 Eng. Ibrahim Mansour · Vera Tech. All rights reserved.",
     "footer.top": "Back to top ↑",
-    "doc.title": "Eng. Ibrahim Mansour — Front-End Engineer & Founder of Vera Tech",
+    "doc.title": "Eng. Ibrahim Mansour — Front-End Engineer, 3D Web & Founder of Vera Tech",
   },
   ar: {
     skip: "تخطّي إلى المحتوى",
@@ -84,23 +92,30 @@ const COPY = {
     "nav.veratech": "فيراتيك",
     "nav.contact": "تواصل",
     "nav.cta": "ابدأ مشروعك",
-    "hero.role": "مهندس فرونت إند ومؤسس شركة Vera Tech",
+    "hero.role": "مهندس فرونت إند · واجهات 3D وذكاء اصطناعي",
     "hero.name": "Eng. Ibrahim Mansour",
-    "hero.headline": "أبني واجهات ويب سريعة وتفاعلية بتجربة مستخدم احترافية.",
+    "hero.headline": "أهندس واجهات ويب سريعة وذكية بلمسات 3D أنيقة.",
     "hero.description":
-      "أصمّم وأطوّر واجهات أمامية حديثة وبسيطة تجمع بين السرعة، التجاوب الكامل مع كل الشاشات، ولمسات 3D مدروسة للشركات والمنصات الرقمية في مصر والعالم.",
+      "مؤسس شركة Vera Tech. أطوّر أنظمة واجهات أمامية نظيفة تركز على النتائج — تجمع بين React وJavaScript الحديث، وتفاعل WebGL السلس، وأساسيات Technical SEO للمشاريع حول العالم.",
     "hero.ctaPrimary": "تصفح الأعمال",
-    "hero.ctaSecondary": "زيارة Vera Tech",
     "hero.metric1": "موقع تم تنفيذه",
     "hero.metric2": "مؤسس وقائد تطوير",
     "hero.metric3Val": "المنصورة، مصر",
     "hero.metric3": "متاح للعمل عن بُعد",
     "hero.cardMeta": "Front-End · 3D UI · Vera Tech",
-    "hero.sceneHint": "حرّك الماوس للتفاعل مع المشهد ثلاثي الأبعاد",
+    "hero.askChip": "اسأل AI",
+    "hero.sceneHint": "حرّك الماوس للتفاعل مع نواة الـ 3D الذكية",
+    "ai.openBtn": "اسأل Ibrahim AI",
+    "aiStrip.title": "جرّب المساعد الذكي Ibrahim AI",
+    "aiStrip.desc":
+      "اسأله مباشرة عن مهاراتي، المشاريع المنفذة، شغلي في الـ SEO والـ 3D، أو ازاي تبدأ مشروعك.",
+    "aiStrip.p1": "إيه اللي يقدر يعمله؟",
+    "aiStrip.p2": "مشاريع المتاجر",
+    "aiStrip.p3": "الأسعار والمدة",
     "projects.eyebrow": "أعمال مختارة · Vera Tech",
     "projects.title": "المواقع والمنصات",
     "projects.lead":
-      "مجموعة كاملة من المواقع، المتاجر الإلكترونية، المنصات، وأنظمة الويب التي تم تنفيذها عبر شركة فيراتيك (Vera Tech).",
+      "مجموعة منتقاة من 13 موقع ومنصة ومتجر إلكتروني وتطبيق ويب تم تنفيذها فعلياً عبر شركة فيراتيك (Vera Tech).",
     "projects.details": "التفاصيل",
     "projects.visit": "زيارة الموقع",
     "veratech.eyebrow": "شركتي",
@@ -113,12 +128,12 @@ const COPY = {
     "cap.1.title": "هندسة الواجهات الأمامية",
     "cap.1.desc":
       "واجهات نظيفة وسريعة ومتجاوبة مبنية بأحدث تقنيات JavaScript وReact وNext.js وبنية CSS منظمة.",
-    "cap.2.title": "تفاعل 3D وحركة سلسة",
+    "cap.2.title": "تفاعل 3D وتجارب AI",
     "cap.2.desc":
-      "مشاهد WebGL تفاعلية باستخدام Three.js وعمق 3D للبطاقات مع أداء مستقر وسلس على الأجهزة.",
-    "cap.3.title": "السرعة وتجربة المستخدم وSEO",
+      "مشاهد WebGL تفاعلية باستخدام Three.js وعمق 3D للبطاقات ومساعدات ذكية مدمجة بأداء سريع وسلس.",
+    "cap.3.title": "Technical SEO والسرعة",
     "cap.3.desc":
-      "تحسين الصور والأداء، هيكلة محتوى واضحة، وأساسيات SEO تقني لسرعة أعلى وتحويلات أفضل.",
+      "بنية JSON-LD Schema، خرائط Sitemap وRobots، صور WebP محسّنة، وتحسين Core Web Vitals لتصدّر البحث.",
     "cap.4.title": "تنفيذ متكامل عبر Vera Tech",
     "cap.4.desc":
       "إطلاق شامل يشمل المواقع والتطبيقات، المتاجر الإلكترونية، استضافة VPS، الإيميلات الرسمية، والحملات التسويقية.",
@@ -135,7 +150,7 @@ const COPY = {
     "form.title": "ابعت رسالة سريعة",
     "form.note": "هيفتح واتساب مباشرة برسالة جاهزة فيها تفاصيل طلبك.",
     "form.nameLabel": "اسمك",
-    "form.namePlaceholder": "مثال: أحمد حسن",
+    "form.namePlaceholder": "مثال: عمر علي",
     "form.typeLabel": "نوع المشروع",
     "form.optCompany": "موقع شركة",
     "form.opt3d": "موقع شخصي / تفاعلي 3D",
@@ -151,7 +166,7 @@ const COPY = {
     "modal.close": "إغلاق",
     "footer.copy": "© 2026 Eng. Ibrahim Mansour · Vera Tech. جميع الحقوق محفوظة.",
     "footer.top": "العودة للأعلى ↑",
-    "doc.title": "Eng. Ibrahim Mansour — مهندس فرونت إند ومؤسس Vera Tech",
+    "doc.title": "Eng. Ibrahim Mansour — مهندس فرونت إند وواجهات 3D ومؤسس Vera Tech",
   },
 };
 
@@ -202,6 +217,10 @@ function applyLanguage(lang) {
 
   renderFilters();
   renderProjects();
+
+  if (typeof window.syncPortfolioChatbot === "function") {
+    window.syncPortfolioChatbot(lang);
+  }
 }
 
 function getCategoryCount(catId) {
@@ -253,7 +272,7 @@ function renderProjects() {
           <div class="project-thumb">
             <img
               src="${project.image}"
-              alt="${project.title} screenshot"
+              alt="${project.title} — ${project.categoryLabel.en}"
               decoding="async"
               width="960"
               height="436"
@@ -402,15 +421,14 @@ function initHeaderAndNavigation() {
     mobileDrawer?.setAttribute("aria-hidden", String(!isOpen));
   });
 
-  mobileDrawer?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
+  mobileDrawer?.querySelectorAll("a, button").forEach((el) => {
+    el.addEventListener("click", () => {
       mobileDrawer.classList.remove("open");
       menuToggle?.setAttribute("aria-expanded", "false");
       mobileDrawer.setAttribute("aria-hidden", "true");
     });
   });
 
-  // Scroll-spy active nav highlighting
   const sections = ["hero", "projects", "veratech", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -491,6 +509,9 @@ function initContactInteractions() {
   });
 }
 
+// Allow the AI chatbot to open any project detail modal directly
+window.openPortfolioProject = (projectId) => openProjectModal(projectId);
+
 document.getElementById("lang-toggle")?.addEventListener("click", () => {
   applyLanguage(currentLang === "en" ? "ar" : "en");
 });
@@ -500,3 +521,4 @@ initHeaderAndNavigation();
 initModalEvents();
 initScrollReveals();
 initContactInteractions();
+initChatbot(() => currentLang);
