@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng. Ibrahim Mansour — Front-End Engineer &amp; Founder of Vera Tech</title>
+  <meta
+    name="description"
+    content="Portfolio of Eng. Ibrahim Mansour, Front-End Engineer and Founder of Vera Tech. Building fast, interactive 3D web experiences, platforms, e-commerce stores, and company websites."
+  />
+  <meta name="author" content="Eng. Ibrahim Mansour" />
+  <meta name="theme-color" content="#0A0B0D" />
+  <meta property="og:title" content="Eng. Ibrahim Mansour — Front-End Engineer &amp; Vera Tech" />
+  <meta
+    property="og:description"
+    content="Professional Front-End Engineering portfolio featuring interactive 3D visuals and shipped websites built through Vera Tech."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/ibrahim-mansour.jpg" />
+
+  <link rel="icon" type="image/png" href="assets/vera-tech-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to content</a>
+
+  <!-- Ambient WebGL 3D canvas behind the Hero section -->
+  <div class="hero-canvas-layer" id="hero-canvas-layer" aria-hidden="true">
+    <canvas id="scene3d-canvas"></canvas>
+    <div class="canvas-fallback"></div>
+    <div class="canvas-vignette"></div>
+  </div>
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" id="nav-brand" aria-label="Eng. Ibrahim Mansour Home">
+        <span class="brand-logo-wrap">
+          <img src="assets/vera-tech-logo.png" alt="Vera Tech logo" class="brand-logo" />
+        </span>
+        <span class="brand-text">
+          <strong>Ibrahim Mansour</strong>
+          <small>Vera Tech</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#hero" class="nav-link active" id="nav-home" data-i18n="nav.home">Home</a>
+        <a href="#projects" class="nav-link" id="nav-projects" data-i18n="nav.projects">Projects</a>
+        <a href="#veratech" class="nav-link" id="nav-veratech" data-i18n="nav.veratech">Vera Tech</a>
+        <a href="#contact" class="nav-link" id="nav-contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language"
+        >
+          <span class="lang-option active" data-lang="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-option" data-lang="ar">ع</span>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm header-cta" id="header-cta" data-i18n="nav.cta">
+          Start a Project
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#hero" class="mobile-link" data-i18n="nav.home">Home</a>
+      <a href="#projects" class="mobile-link" data-i18n="nav.projects">Projects</a>
+      <a href="#veratech" class="mobile-link" data-i18n="nav.veratech">Vera Tech</a>
+      <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+      <a href="#contact" class="btn btn-primary mobile-cta" data-i18n="nav.cta">Start a Project</a>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-role" data-i18n="hero.role">
+            Front-End Engineer &amp; Founder of Vera Tech
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span data-i18n="hero.name">Eng. Ibrahim Mansour</span>
+            <span class="hero-subtitle" data-i18n="hero.headline">
+              Crafting fast, interactive web experiences built to convert.
+            </span>
+          </h1>
+
+          <p class="hero-description" data-i18n="hero.description">
+            I design and engineer clean, modern front-end interfaces — combining
+            performance, responsive precision, and tasteful 3D depth for businesses
+            and digital products across Egypt and worldwide.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" id="hero-explore-btn">
+              <span data-i18n="hero.ctaPrimary">Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+            <a href="https://vera-tech-web.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="hero-veratech-btn">
+              <span data-i18n="hero.ctaSecondary">Visit Vera Tech</span>
+            </a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric">
+              <dt>14+</dt>
+              <dd data-i18n="hero.metric1">Shipped Websites</dd>
+            </div>
+            <div class="metric">
+              <dt>Vera Tech</dt>
+              <dd data-i18n="hero.metric2">Founder &amp; Lead Dev</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="hero.metric3Val">Mansoura, EG</dt>
+              <dd data-i18n="hero.metric3">Available Worldwide</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-stage" id="portrait-stage" data-tilt data-tilt-max="10">
+            <div class="portrait-frame">
+              <img
+                src="assets/ibrahim-mansour.jpg"
+                alt="Portrait of Eng. Ibrahim Mansour"
+                class="portrait-img"
+                width="461"
+                height="604"
+              />
+              <div class="tilt-glare" aria-hidden="true"></div>
+            </div>
+            <div class="portrait-caption">
+              <span class="caption-name">Eng. Ibrahim Mansour</span>
+              <span class="caption-meta" data-i18n="hero.cardMeta">Front-End · 3D UI · Vera Tech</span>
+            </div>
+          </div>
+
+          <p class="scene-hint" data-i18n="hero.sceneHint">
+            Move cursor to interact with the 3D scene
+          </p>
+        </div>
+      </div>
+
+      <a href="#projects" class="scroll-cue" aria-label="Scroll to projects">
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Selected Work / All Vera Tech Projects -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="projects.eyebrow">Selected Work · Vera Tech</p>
+            <h2 class="section-title" data-i18n="projects.title">Websites &amp; Platforms</h2>
+          </div>
+          <p class="section-lead" data-i18n="projects.lead">
+            A complete showcase of client websites, stores, booking platforms, and web
+            applications delivered through Vera Tech.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Vera Tech & Front-End Capabilities -->
+    <section class="section veratech-section" id="veratech">
+      <div class="container">
+        <div class="veratech-feature reveal">
+          <div class="veratech-identity">
+            <div class="vt-logo-plate" data-tilt data-tilt-max="12">
+              <img src="assets/vera-tech-logo.png" alt="Vera Tech" class="vt-logo-img" />
+              <div class="tilt-glare" aria-hidden="true"></div>
+            </div>
+            <div>
+              <p class="eyebrow" data-i18n="veratech.eyebrow">My Company</p>
+              <h2 class="section-title" data-i18n="veratech.title">Vera Tech (فيراتيك)</h2>
+            </div>
+          </div>
+
+          <div class="veratech-body">
+            <p class="veratech-lead" data-i18n="veratech.description">
+              A software engineering and digital growth company based in Mansoura, Egypt.
+              We build fast, conversion-focused websites, mobile applications, e-commerce
+              platforms, SEO systems, and reliable VPS hosting — turning digital presence
+              into measurable business results.
+            </p>
+            <div class="veratech-links">
+              <a
+                href="https://vera-tech-web.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="vt-website-btn"
+              >
+                <span data-i18n="veratech.visitSite">Visit vera-tech-web.com</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a
+                href="https://vera-tech-web.com/portfolio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+                id="vt-portfolio-btn"
+                data-i18n="veratech.viewAgencyPortfolio"
+              >
+                Agency Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="capabilities-grid reveal">
+          <article class="capability-item">
+            <span class="capability-index">01</span>
+            <h3 data-i18n="cap.1.title">Front-End Engineering</h3>
+            <p data-i18n="cap.1.desc">
+              Clean, semantic, responsive interfaces built with modern JavaScript, React,
+              Next.js, and maintainable CSS architecture.
+            </p>
+          </article>
+
+          <article class="capability-item">
+            <span class="capability-index">02</span>
+            <h3 data-i18n="cap.2.title">Interactive 3D &amp; Motion</h3>
+            <p data-i18n="cap.2.desc">
+              Smooth WebGL scenes with Three.js, tactile 3D card depth, and restrained
+              micro-interactions that keep frame rates high.
+            </p>
+          </article>
+
+          <article class="capability-item">
+            <span class="capability-index">03</span>
+            <h3 data-i18n="cap.3.title">Speed, UX &amp; SEO</h3>
+            <p data-i18n="cap.3.desc">
+              Optimized assets, clear information hierarchy, and technical SEO foundations
+              focused on faster load times and higher conversions.
+            </p>
+          </article>
+
+          <article class="capability-item">
+            <span class="capability-index">04</span>
+            <h3 data-i18n="cap.4.title">Full Delivery via Vera Tech</h3>
+            <p data-i18n="cap.4.desc">
+              End-to-end launch covering web and mobile apps, online stores, VPS hosting,
+              official business emails, and growth campaigns.
+            </p>
+          </article>
+        </div>
+
+        <div class="stack-row reveal" aria-label="Core technologies">
+          <span class="stack-label" data-i18n="veratech.stackLabel">Core Stack</span>
+          <ul class="stack-list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Three.js</li>
+            <li>Responsive UI</li>
+            <li>Technical SEO</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Get in Touch</p>
+          <h2 class="section-title" data-i18n="contact.title">Let’s build something sharp together.</h2>
+          <p class="section-lead" data-i18n="contact.lead">
+            Have a website, platform, or interactive front-end project in mind? Reach out
+            directly or send a quick message through WhatsApp.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+              <div class="contact-value-group">
+                <a href="mailto:veratech.eg@gmail.com" class="contact-value" id="contact-email">
+                  veratech.eg@gmail.com
+                </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  data-copy="veratech.eg@gmail.com"
+                  data-i18n="contact.copy"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-label" data-i18n="contact.phoneLabel">Phone</span>
+              <a href="tel:+201025612869" class="contact-value" dir="ltr" id="contact-phone">
+                +20 102 561 2869
+              </a>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-label" data-i18n="contact.whatsappLabel">WhatsApp</span>
+              <a
+                href="https://wa.me/201092330254"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-value accent-link"
+                id="contact-whatsapp"
+                data-i18n="contact.whatsappAction"
+              >
+                Chat on WhatsApp ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="social-links" aria-label="Social links">
+            <a href="https://github.com/hema0221" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/vera-tech-623314410?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+            <a href="https://www.instagram.com/vera_tech.web?igsh=cHQ2bTIzaGhudzFo" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+            <a href="https://www.facebook.com/share/18oJQg4Eae/" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+            <a href="https://x.com/VeraTech_Web" target="_blank" rel="noopener noreferrer" class="social-link">X</a>
+            <a href="https://www.tiktok.com/@veratech.eg?_r=1&amp;_t=ZS-96TCu2ae8g9" target="_blank" rel="noopener noreferrer" class="social-link">TikTok</a>
+            <a href="https://www.threads.net/@vera_tech.web" target="_blank" rel="noopener noreferrer" class="social-link">Threads</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form">
+          <h3 class="form-title" data-i18n="form.title">Send a quick message</h3>
+          <p class="form-note" data-i18n="form.note">Opens WhatsApp with your project details pre-filled.</p>
+
+          <div class="field">
+            <label for="form-name" data-i18n="form.nameLabel">Your Name</label>
+            <input
+              type="text"
+              id="form-name"
+              name="name"
+              required
+              placeholder="e.g. Ahmed Hassan"
+              data-i18n-placeholder="form.namePlaceholder"
+            />
+          </div>
+
+          <div class="field">
+            <label for="form-type" data-i18n="form.typeLabel">Project Type</label>
+            <select id="form-type" name="type">
+              <option value="Company Website" data-i18n="form.optCompany">Company Website</option>
+              <option value="Interactive 3D Portfolio" data-i18n="form.opt3d">Interactive 3D / Portfolio</option>
+              <option value="E-Commerce Store" data-i18n="form.optStore">E-Commerce Store</option>
+              <option value="Web Platform / Dashboard" data-i18n="form.optPlatform">Web Platform / Dashboard</option>
+              <option value="Other" data-i18n="form.optOther">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="form-message" data-i18n="form.messageLabel">Message</label>
+            <textarea
+              id="form-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Tell me briefly about your project..."
+              data-i18n-placeholder="form.messagePlaceholder"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="form-submit-btn">
+            <span data-i18n="form.submit">Continue to WhatsApp</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">
+        © 2026 Eng. Ibrahim Mansour · Vera Tech. All rights reserved.
+      </p>
+      <a href="#hero" class="back-to-top" id="back-to-top" data-i18n="footer.top">
+        Back to top ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18"></path>
+          <path d="M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-media" id="modal-media">
+        <img src="" alt="" id="modal-image" />
+        <span class="modal-cover-title" id="modal-cover-title" hidden></span>
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span class="modal-category" id="modal-category"></span>
+        </div>
+        <h3 class="modal-title" id="modal-title"></h3>
+
+        <div class="modal-grid">
+          <div>
+            <h4 class="modal-subhead" data-i18n="modal.overview">Overview</h4>
+            <p id="modal-problem"></p>
+          </div>
+          <div>
+            <h4 class="modal-subhead" data-i18n="modal.delivered">What Was Built</h4>
+            <p id="modal-solution"></p>
+          </div>
+        </div>
+
+        <div class="modal-highlights" id="modal-results"></div>
+
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modal-live-link">
+            <span data-i18n="modal.visit">Visit Live Website</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+          <button type="button" class="btn btn-ghost" id="modal-close-secondary" data-i18n="modal.close">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="scene3d.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
