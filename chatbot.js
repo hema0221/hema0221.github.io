@@ -3,7 +3,7 @@ import { PROJECTS } from "./projects.js";
 const PHONE_DISPLAY = "+20 155 010 8081";
 const WHATSAPP_NUM = "201550108081";
 const EMAIL = "ibrahim.h.mansour789@gmail.com";
-const INSTAGRAM = "https://www.instagram.com/eng.ibrahim_mansour1?hvrq=NDFkemQ3Y3o2OWhn";
+const INSTAGRAM = "https://www.instagram.com/eng.ibrahim_mansour1";
 const VERATECH_URL = "https://vera-tech-web.com/";
 
 const UI_TEXT = {

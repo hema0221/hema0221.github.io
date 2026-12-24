@@ -11,7 +11,7 @@ const COPY = {
     "nav.cta": "Start a Project",
     "hero.role": "Front-End Engineer · Interactive 3D & AI-Driven Web",
     "hero.name": "Eng. Ibrahim Mansour",
-    "hero.headline": "Engineering fast, intelligent web interfaces with refined 3D depth.",
+    "hero.headline": "I build fast websites that turn visitors into customers.",
     "hero.description":
       "Founder of Vera Tech. I craft clean, high-converting front-end systems — uniting React & modern JavaScript, tactile WebGL visuals, and technical SEO built to perform for businesses worldwide.",
     "hero.ctaPrimary": "Explore Projects",
@@ -21,7 +21,7 @@ const COPY = {
     "hero.metric3": "Available Worldwide",
     "hero.cardMeta": "Front-End · 3D UI · Vera Tech",
     "hero.askChip": "Ask AI",
-    "hero.sceneHint": "Move cursor to interact with the 3D AI core",
+    "hero.sceneHint": "Touch or move to interact with the 3D AI core",
     "ai.openBtn": "Ask Ibrahim AI",
     "aiStrip.title": "Meet Ibrahim AI",
     "aiStrip.desc":
@@ -94,7 +94,7 @@ const COPY = {
     "nav.cta": "ابدأ مشروعك",
     "hero.role": "مهندس فرونت إند · واجهات 3D وذكاء اصطناعي",
     "hero.name": "Eng. Ibrahim Mansour",
-    "hero.headline": "أهندس واجهات ويب سريعة وذكية بلمسات 3D أنيقة.",
+    "hero.headline": "أبني مواقع سريعة تحوّل الزوار إلى عملاء.",
     "hero.description":
       "مؤسس شركة Vera Tech. أطوّر أنظمة واجهات أمامية نظيفة تركز على النتائج — تجمع بين React وJavaScript الحديث، وتفاعل WebGL السلس، وأساسيات Technical SEO للمشاريع حول العالم.",
     "hero.ctaPrimary": "تصفح الأعمال",
@@ -104,7 +104,7 @@ const COPY = {
     "hero.metric3": "متاح للعمل عن بُعد",
     "hero.cardMeta": "Front-End · 3D UI · Vera Tech",
     "hero.askChip": "اسأل AI",
-    "hero.sceneHint": "حرّك الماوس للتفاعل مع نواة الـ 3D الذكية",
+    "hero.sceneHint": "المس أو حرّك الماوس للتفاعل مع نواة الـ 3D",
     "ai.openBtn": "اسأل Ibrahim AI",
     "aiStrip.title": "جرّب المساعد الذكي Ibrahim AI",
     "aiStrip.desc":
